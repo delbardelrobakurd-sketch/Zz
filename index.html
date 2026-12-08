@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#131126" />
+  <title>ذهن زیبا | مجموعه کامل بازی‌های فکری</title>
+
+  <!-- متاتگ‌های انتشار در شبکه‌های اجتماعی (Open Graph & Twitter/X) -->
+  <meta property="og:title" content="ذهن زیبا | مجموعه کامل بازی‌های فکری" />
+  <meta property="og:description" content="مجموعه بازی‌های فکری جذاب: دوز (XO)، نقطه‌نقطه، دوز گوشه‌دار، دوز آسیاب و رتبه‌بندی امتیازها — رایگان و قابل نصب روی گوشی!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://delbardelrobakurd-sketch.github.io/Zz/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ذهن زیبا | مجموعه کامل بازی‌های فکری" />
+  <meta name="twitter:description" content="بازی‌های فکری کلاسیک و هوشمند را آنلاین بازی کنید یا روی گوشی نصب کنید!" />
+
+  <!-- اتصال به فایل نصبی PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap');
+
+    :root {
+      --bg-dark: #0e0c1d;
+      --bg-gradient: linear-gradient(180deg, #1b1736 0%, #121024 55%, #1a1530 100%);
+      --card-bg: rgba(24, 22, 48, 0.88);
+      --card-border: rgba(255, 255, 255, 0.11);
+      --card-hover: rgba(36, 33, 70, 0.96);
+      --text-main: #ffffff;
+      --text-sub: #a6a3c2;
+      --accent-pink: linear-gradient(135deg, #f4a4b8 0%, #e58ca2 100%);
+      --accent-telegram: linear-gradient(135deg, #29a9ea 0%, #1d8ec8 00%);
+      --accent-whatsapp: linear-gradient(135deg, #34d068 0%, #22b352 100%);
+      --accent-install: linear-gradient(135deg, #6bd648 0%, #4eb82e 100%);
+      --btn-dark: #1f1d38;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+    }
+
+    body {
+      background: var(--bg-dark);
+      background-image: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 14px 36px;
+      overflow-x: hidden;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #8c7ae6;
+      outline-offset: 2px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* هدر بالای صفحه */
+    .top-header {
+      text-align: center;
+      padding: 8px 4px 4px;
+    }
+
+    .top-header h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #f5f4ff;
+      letter-spacing: -0.2px;
+    }
+
+    /* شبکه کارت‌های بازی */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 22px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.28);
+      color: inherit;
+      width: 100%;
+    }
+
+    .game-card:hover,
+    .game-card:active {
+      transform: translateY(-3px) scale(0.99);
+      background: var(--card-hover);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    /* آیکون‌های هندسی کارت‌ها */
+    .icon-box {
+      width: 58px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .icon-xo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 9px solid #ef3b2d;
+      box-shadow: 0 4px 14px rgba(239, 59, 45, 0.4);
+    }
+
+    .icon-dots {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #4cb3ff, #1574d4);
+      box-shadow: 0 4px 14px rgba(21, 116, 212, 0.45);
+    }
+
+    .icon-diamond-orange {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #ffb703, #fb8500);
+      border-radius: 8px;
+      transform: rotate(45deg);
+      box-shadow: 0 4px 14px rgba(251, 133, 0, 0.4);
+    }
+
+    .icon-diamond-blue {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #38b6ff, #0077b6);
+      border-radius: 8px;
+      transform: rotate(45deg);
+      box-shadow: 0 4px 14px rgba(0, 119, 182, 0.4);
+    }
+
+    .icon-trophy {
+      font-size: 2.5rem;
+      line-height: 1;
+      filter: drop-shadow(0 4px 10px rgba(255, 193, 7, 0.4));
+    }
+
+    .game-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    .game-subtitle {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    .rank-card-wrapper {
+      grid-column: 1 / 2;
+    }
+
+    /* بخش میانبر اشتراک‌گذاری و نصب برنامه */
+    .share-install-box {
+      margin-top: 8px;
+      background: rgba(22, 20, 44, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      padding: 18px 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .share-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #f8f7ff;
+      margin-bottom: 14px;
+    }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .share-btn {
+      border: none;
+      border-radius: 13px;
+      padding: 11px 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .share-btn:active {
+      transform: scale(0.95);
+      opacity: 0.9;
+    }
+
+    .btn-native-share {
+      background: var(--accent-pink);
+      color: #231324;
+    }
+
+    .btn-telegram {
+      background: var(--accent-telegram);
+    }
+
+    .btn-whatsapp {
+      background: var(--accent-whatsapp);
+      color: #0b2914;
+    }
+
+    .btn-x {
+      background: var(--btn-dark);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-copy {
+      background: var(--btn-dark);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-install {
+      background: var(--accent-install);
+      color: #0e2607;
+    }
+
+    /* فوتر پایین صفحه */
+    .footer-note {
+      text-align: center;
+      font-size: 0.76rem;
+      color: #8f8cae;
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* پیام اعلان (Toast) */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      max-width: calc(100vw - 28px);
+      transform: translateX(-50%) translateY(80px);
+      background: #28244d;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 9999;
+      text-align: center;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* مودال نمایش بازی یا راهنمای نصب */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 7, 18, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #1b1836;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .modal-card p {
+      font-size: 0.84rem;
+      color: #c5c2de;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .modal-close-btn {
+      background: linear-gradient(135deg, #6c5ce7, #4834d4);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 22px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-container">
+    <header class="top-header">
+      <h1>ذهن زیبا | مجموعه کامل بازی‌های فکری</h1>
+    </header>
+
+    <section class="games-grid" aria-label="فهرست بازی‌های فکری">
+      <button type="button" class="game-card" onclick="openGame('xo')">
+        <span class="icon-box" aria-hidden="true"><span class="icon-xo"></span></span>
+        <span class="game-title">دوز (XO)</span>
+        <span class="game-subtitle">تیک‌تاک‌تو • حریف هوشمند</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('dots')">
+        <span class="icon-box" aria-hidden="true"><span class="icon-dots"></span></span>
+        <span class="game-title">نقطه‌نقطه</span>
+        <span class="game-subtitle">خط‌کشی • جعبه • دو نفره</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('corner-morris')">
+        <span class="icon-box" aria-hidden="true"><span class="icon-diamond-orange"></span></span>
+        <span class="game-title">دوز گوشه‌دار</span>
+        <span class="game-subtitle">آسیاب + اتصال گوشه‌ها</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('nine-mens-morris')">
+        <span class="icon-box" aria-hidden="true"><span class="icon-diamond-blue"></span></span>
+        <span class="game-title">دوز آسیاب</span>
+        <span class="game-subtitle">صفحه سه‌مربعی • ۹ مهره</span>
+      </button>
+
+      <button type="button" class="game-card rank-card-wrapper" onclick="openGame('leaderboard')">
+        <span class="icon-box" aria-hidden="true"><span class="icon-trophy">🏆</span></span>
+        <span class="game-title">رتبه‌بندی</span>
+        <span class="game-subtitle">امتیازها و رکوردها</span>
+      </button>
+    </section>
+
+    <section class="share-install-box" aria-label="اشتراک‌گذاری و نصب برنامه">
+      <div class="share-box-header">
+        <span aria-hidden="true">📤</span>
+        <span>اشتراک‌گذاری و نصب برنامه</span>
+      </div>
+
+      <div class="share-grid">
+        <button type="button" class="share-btn btn-native-share" onclick="shareNative()">
+          <span aria-hidden="true">🔗</span>
+          <span>اشتراک‌گذاری</span>
+        </button>
+
+        <button type="button" class="share-btn btn-telegram" onclick="shareTelegram()">
+          <span aria-hidden="true">✈️</span>
+          <span>تلگرام</span>
+        </button>
+
+        <button type="button" class="share-btn btn-whatsapp" onclick="shareWhatsApp()">
+          <span aria-hidden="true">💬</span>
+          <span>واتساپ</span>
+        </button>
+
+        <button type="button" class="share-btn btn-x" onclick="shareX()">
+          <span aria-hidden="true">𝕏</span>
+          <span>شبکه X</span>
+        </button>
+
+        <button type="button" class="share-btn btn-copy" onclick="copyAppLink()">
+          <span aria-hidden="true">📋</span>
+          <span>کپی لینک</span>
+        </button>
+
+        <button type="button" class="share-btn btn-install" id="installPwaBtn" onclick="installApp()">
+          <span aria-hidden="true">📲</span>
+          <span>نصب برنامه</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <span aria-hidden="true">⬇️</span>
+      <span>همه بازی‌ها را ببینید • دانا ادیب</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="infoModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h3 id="modalTitle">عنوان</h3>
+      <p id="modalBody">توضیحات</p>
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" onclick="forceCloseModal()">متوجه شدم</button>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_URL = 'https://delbardelrobakurd-sketch.github.io/Zz/';
+
+    function getCleanAppUrl() {
+      const currentUrl = window.location.href || '';
+      if (!currentUrl.startsWith('http://') && !currentUrl.startsWith('https://')) {
+        return FALLBACK_URL;
+      }
+      return currentUrl.split('#')[0].split('?')[0] || FALLBACK_URL;
+    }
+
+    const APP_CONFIG = {
+      title: 'ذهن زیبا | مجموعه کامل بازی‌های فکری',
+      text: 'بیا با هم بازی‌های فکری جذاب «ذهن زیبا» (دوز، نقطه‌نقطه، دوز آسیاب و...) را بازی کنیم! رایگان و قابل نصب روی گوشی:',
+      get url() {
+        return getCleanAppUrl();
+      }
+    };
+
+    let deferredInstallPrompt = null;
+    let lastFocusedElement = null;
+
+    function isStandaloneApp() {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      showToast('برنامه با موفقیت روی دستگاه شما نصب شد ✅');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        forceCloseModal();
+      }
+    });
+
+    async function shareNative() {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: APP_CONFIG.title,
+            text: APP_CONFIG.text,
+            url: APP_CONFIG.url
+          });
+        } catch (err) {
+          if (err && err.name !== 'AbortError') {
+            copyAppLink();
+          }
+        }
+      } else {
+        copyAppLink();
+      }
+    }
+
+    function shareTelegram() {
+      const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(APP_CONFIG.url)}&text=${encodeURIComponent(APP_CONFIG.text)}`;
+      window.open(tgUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function shareWhatsApp() {
+      const fullMsg = `${APP_CONFIG.text}\n${APP_CONFIG.url}`;
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(fullMsg)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    function shareX() {
+      const xUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(APP_CONFIG.text)}&url=${encodeURIComponent(APP_CONFIG.url)}`;
+      window.open(xUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    async function copyAppLink() {
+      const targetUrl = APP_CONFIG.url;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(targetUrl);
+        } else {
+          const tempInput = document.createElement('input');
+          tempInput.value = targetUrl;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          tempInput.setSelectionRange(0, tempInput.value.length);
+          const copied = document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          if (!copied) throw new Error('Copy failed');
+        }
+        showToast('لینک برنامه کپی شد! می‌توانید در هر جایی جایگذاری کنید 📋');
+      } catch (e) {
+        showToast('لینک برنامه: ' + targetUrl);
+      }
+    }
+
+    async function installApp() {
+      if (isStandaloneApp()) {
+        showToast('برنامه هم‌اکنون در حالت نصبی اجرا شده است ✅');
+        return;
+      }
+
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const { outcome } = await deferredInstallPrompt.userChoice;
+          if (outcome === 'accepted') {
+            showToast('در حال نصب برنامه روی گوشی...');
+          }
+        } finally {
+          deferredInstallPrompt = null;
+        }
+        return;
+      }
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      if (isIOS) {
+        showModal(
+          'نصب برنامه در آیفون (iOS)',
+          'در مرورگر Safari روی دکمه Share (مربع و فلش رو به بالا) بزنید و گزینه «Add to Home Screen» را انتخاب کنید.'
+        );
+      } else {
+        showModal(
+          'نصب برنامه روی گوشی',
+          'از منوی سه‌نقطه بالای مرورگر گزینه «Install app» یا «Add to Home screen» (افزودن به صفحه اصلی) را انتخاب کنید تا برنامه مانند اپلیکیشن نصب شود.'
+        );
+      }
+    }
+
+    function openGame(gameKey) {
+      const titles = {
+        'xo': 'دوز (XO) - حریف هوشمند',
+        'dots': 'نقطه‌نقطه - دو نفره',
+        'corner-morris': 'دوز گوشه‌دار',
+        'nine-mens-morris': 'دوز آسیاب - ۹ مهره',
+        'leaderboard': 'جدول رتبه‌بندی و رکوردها'
+      };
+
+      const selectedTitle = titles[gameKey] || 'بازی فکری';
+      showModal(
+        selectedTitle,
+        'ماژول «' + selectedTitle + '» آماده اتصال است. کافی است مسیر فایل HTML این بازی را در تابع openGame تنظیم کنید.'
+      );
+    }
+
+    function showToast(message) {
+      const toastEl = document.getElementById('toast');
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 3000);
+    }
+
+    function showModal(title, body) {
+      const modal = document.getElementById('infoModal');
+      if (!modal) return;
+      lastFocusedElement = document.activeElement;
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      modal.classList.add('active');
+      const closeBtn = document.getElementById('modalCloseBtn');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal(event) {
+      if (event.target && event.target.id === 'infoModal') {
+        forceCloseModal();
+      }
+    }
+
+    function forceCloseModal() {
+      const modal = document.getElementById('infoModal');
+      if (modal && modal.classList.contains('active')) {
+        modal.classList.remove('active');
+        if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+          lastFocusedElement.focus();
+          lastFocusedElement = null;
+        }
+      }
+    }
+
+    if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

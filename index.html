@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#131126" />
+  <title>ذهن زیبا | مجموعه کامل بازی‌های فکری</title>
+
+  <meta property="og:title" content="ذهن زیبا | مجموعه کامل بازی‌های فکری" />
+  <meta property="og:description" content="مجموعه کامل بازی‌های فکری ذهن زیبا — دانا ادیب" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://delbardelrobakurd-sketch.github.io/Zz/" />
+
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap');
+
+    :root {
+      --bg-base: #120f24;
+      --bg-aurora:
+        radial-gradient(circle at 80% 10%, rgba(168, 85, 247, 0.24), transparent 45%),
+        radial-gradient(circle at 15% 45%, rgba(99, 102, 241, 0.18), transparent 45%),
+        radial-gradient(circle at 85% 88%, rgba(236, 72, 153, 0.16), transparent 45%),
+        linear-gradient(180deg, #1a1633 0%, #110e22 55%, #17132c 100%);
+      --card-bg: rgba(23, 21, 46, 0.9);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #ffffff;
+      --text-sub: #a5a2c4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+    }
+
+    body {
+      background: var(--bg-base);
+      background-image: var(--bg-aurora);
+      color: var(--text-main);
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 18px 14px 36px;
+      overflow-x: hidden;
+    }
+
+    button:focus-visible {
+      outline: 2px solid #a855f7;
+      outline-offset: 2px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* هدر داشبورد مطابق تصویر اول */
+    .hero-panel {
+      position: relative;
+      background: rgba(26, 23, 52, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px;
+      padding: 22px 16px 20px;
+      text-align: center;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .app-logo-box {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #581c87 0%, #9d174d 55%, #4c1d95 100%);
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px rgba(168, 85, 247, 0.35);
+      font-size: 1.05rem;
+      font-weight: 900;
+      line-height: 1.25;
+      color: #fff;
+    }
+
+    .hero-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .author-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-size: 0.82rem;
+      color: #e2e0f5;
+      margin-bottom: 16px;
+    }
+
+    .author-badge strong {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .difficulty-label {
+      font-size: 0.85rem;
+      color: #b8b5d6;
+      margin-bottom: 10px;
+    }
+
+    .difficulty-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .diff-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #d6d4ec;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .diff-btn.active {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      border-color: #60a5fa;
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.45);
+    }
+
+    /* شبکه کارت‌ها */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .game-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 22px 10px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      color: #ffffff;
+      width: 100%;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .game-card:hover,
+    .game-card:active {
+      transform: translateY(-2px);
+      background: rgba(34, 31, 66, 0.96);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .card-icon {
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      font-size: 2.3rem;
+    }
+
+    .xo-ring {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 9px solid #ef3b2d;
+      box-shadow: 0 4px 14px rgba(239, 59, 45, 0.4);
+    }
+
+    .dots-orb {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #4cb3ff, #1574d4);
+      box-shadow: 0 4px 14px rgba(21, 116, 212, 0.45);
+    }
+
+    .diamond-orange {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #ffb703, #fb8500);
+      border-radius: 8px;
+      transform: rotate(45deg);
+    }
+
+    .diamond-blue {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #38b6ff, #0077b6);
+      border-radius: 8px;
+      transform: rotate(45deg);
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    .rank-col {
+      grid-column: 1 / 2;
+    }
+
+    .footer-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: #8f8cae;
+      margin-top: 4px;
+    }
+
+    /* مودال بازی‌ها */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 7, 18, 0.88);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #191633;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      padding: 18px 16px 20px;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6c5ce7, #4834d4);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-muted {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 8px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-box {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    /* شطرنج 3D */
+    .chess-wrap {
+      perspective: 900px;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .chess-3d {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      width: 100%;
+      max-width: 376px;
+      aspect-ratio: 1 / 1;
+      border: 5px solid #4a2e1b;
+      border-radius: 12px;
+      overflow: hidden;
+      transform: rotateX(20deg);
+      box-shadow: 0 20px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .sq {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.3rem, 5vw, 1.95rem);
+      cursor: pointer;
+      border: none;
+    }
+
+    .sq.light { background: #f0d9b5; color: #1a1a1a; }
+    .sq.dark { background: #b58863; color: #141414; }
+    .sq.sel { background: #5eead4 !important; }
+    .sq.move { box-shadow: inset 0 0 0 3px #10b981; }
+
+    /* پاسور 3D با کارت‌های واقعی */
+    .table-3d {
+      background: radial-gradient(circle at top, #1f5c43, #0e2e20);
+      border: 2px solid #358a66;
+      border-radius: 18px;
+      padding: 14px 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .pcard-3d {
+      width: 72px;
+      height: 104px;
+      border-radius: 11px;
+      background: linear-gradient(165deg, #ffffff, #f0ebe0);
+      box-shadow: 0 7px 0 #c4bba8, 0 12px 18px rgba(0, 0, 0, 0.45);
+      padding: 5px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease;
+    }
+
+    .pcard-3d:hover { transform: translateY(-6px); }
+    .pcard-3d.red { color: #d91e2a; }
+    .pcard-3d.black { color: #191a22; }
+
+    /* رنگ‌آمیزی بدون باگ */
+    #paintCanvas {
+      width: 100%;
+      max-width: 440px;
+      height: 280px;
+      background: #ffffff;
+      border-radius: 14px;
+      display: block;
+      margin: 0 auto;
+      touch-action: none;
+      cursor: crosshair;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-container">
+    <!-- هدر مطابق تصویر اول -->
+    <header class="hero-panel">
+      <div class="app-logo-box">ذهن<br>زیبا</div>
+      <h1 class="hero-title">ذهن زیبا</h1>
+      <p class="hero-subtitle">مجموعه کامل بازی‌های فکری</p>
+
+      <div class="author-badge">
+        <span>ساخته شده توسط</span>
+        <strong>دانا ادیب</strong>
+      </div>
+
+      <div class="difficulty-label">سطح سختی</div>
+      <div class="difficulty-row" id="diffRow">
+        <button type="button" class="diff-btn" data-diff="آسان">آسان</button>
+        <button type="button" class="diff-btn active" data-diff="معمولی">معمولی</button>
+        <button type="button" class="diff-btn" data-diff="سخت">سخت</button>
+        <button type="button" class="diff-btn" data-diff="فشرده">فشرده</button>
+        <button type="button" class="diff-btn" data-diff="پیچیده">پیچیده</button>
+      </div>
+    </header>
+
+    <!-- فهرست کامل کارت‌ها مطابق تصاویر -->
+    <section class="games-grid" aria-label="فهرست بازی‌های فکری">
+      <button type="button" class="game-card" onclick="openGame('sudoku')">
+        <span class="card-icon" aria-hidden="true">🔢</span>
+        <span class="card-title">سودوکو</span>
+        <span class="card-sub">۴×۴ ، ۶×۶ و ۹×۹</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('bubbles')">
+        <span class="card-icon" aria-hidden="true">🫧</span>
+        <span class="card-title">حباب‌ترکاندن</span>
+        <span class="card-sub">لمسی • کامبو • سطوح</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('domino')">
+        <span class="card-icon" aria-hidden="true">🃏</span>
+        <span class="card-title">حافظه / دومینو</span>
+        <span class="card-sub">پیدا کردن جفت‌ها و دومینو ۰ تا ۶</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('maze')">
+        <span class="card-icon" aria-hidden="true">🌀</span>
+        <span class="card-title">ماز</span>
+        <span class="card-sub">مسیریابی و هوش فضایی</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('chess3d')">
+        <span class="card-icon" aria-hidden="true">♟️</span>
+        <span class="card-title">شطرنج</span>
+        <span class="card-sub">حریف کامپیوتری • قلعه‌روی • تم‌ها</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('logic')">
+        <span class="card-icon" aria-hidden="true">🧠</span>
+        <span class="card-title">هوش برتر</span>
+        <span class="card-sub">الگو و استدلال</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('coloring')">
+        <span class="card-icon" aria-hidden="true">🎨</span>
+        <span class="card-title">رنگ‌آمیزی</span>
+        <span class="card-sub">رنگ کردن شکل‌های زیبا</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('words')">
+        <span class="card-icon" aria-hidden="true">🔤</span>
+        <span class="card-title">جدول کلمات</span>
+        <span class="card-sub">پیدا کردن واژه‌ها</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('jigsaw')">
+        <span class="card-icon" aria-hidden="true">🖼️</span>
+        <span class="card-title">جورچین</span>
+        <span class="card-sub">تصویر تکه‌تکه با کیفیت</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('sliding')">
+        <span class="card-icon" aria-hidden="true">🧩</span>
+        <span class="card-title">پازل کشویی</span>
+        <span class="card-sub">مرتب‌سازی قطعات</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('rally')">
+        <span class="card-icon" aria-hidden="true">🏎️</span>
+        <span class="card-title">رالی / پرواز</span>
+        <span class="card-sub">ماشین • موتور • هواپیما</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('poker3d')">
+        <span class="card-icon" aria-hidden="true">🃏</span>
+        <span class="card-title">حکم / پاسور</span>
+        <span class="card-sub">پوشه ورق • حکم</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('xo')">
+        <span class="card-icon" aria-hidden="true"><span class="xo-ring"></span></span>
+        <span class="card-title">دوز (XO)</span>
+        <span class="card-sub">تیک‌تاک‌تو • حریف هوشمند</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('dots')">
+        <span class="card-icon" aria-hidden="true"><span class="dots-orb"></span></span>
+        <span class="card-title">نقطه‌نقطه</span>
+        <span class="card-sub">خط‌کشی • جعبه • دو نفره</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('corner')">
+        <span class="card-icon" aria-hidden="true"><span class="diamond-orange"></span></span>
+        <span class="card-title">دوز گوشه‌دار</span>
+        <span class="card-sub">آسیاب + اتصال گوشه‌ها</span>
+      </button>
+
+      <button type="button" class="game-card" onclick="openGame('morris')">
+        <span class="card-icon" aria-hidden="true"><span class="diamond-blue"></span></span>
+        <span class="card-title">دوز آسیاب</span>
+        <span class="card-sub">صفحه سه‌مربعی • ۹ مهره</span>
+      </button>
+
+      <button type="button" class="game-card rank-col" onclick="openGame('rank')">
+        <span class="card-icon" aria-hidden="true">🏆</span>
+        <span class="card-title">رتبه‌بندی</span>
+        <span class="card-sub">امتیازها و رکوردها</span>
+      </button>
+    </section>
+
+    <footer class="footer-hint">⬇️ همه بازی‌ها را ببینید • دانا ادیب</footer>
+  </main>
+
+  <div id="gameModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target.id==='gameModal') closeModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <h3 id="modalTitle">بازی</h3>
+        <button type="button" class="modal-close" id="modalCloseBtn" onclick="closeModal()">بستن ✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    let selectedDiff = 'معمولی';
+    let score = Number(localStorage.getItem('zehn_ziba_pts') || '0');
+    let prevFocus = null;
+
+    document.querySelectorAll('.diff-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedDiff = btn.dataset.diff;
+      });
+    });
+
+    function addPts(n) {
+      score = Math.max(0, score + n);
+      localStorage.setItem('zehn_ziba_pts', String(score));
+    }
+
+    function closeModal() {
+      const m = document.getElementById('gameModal');
+      if (!m.classList.contains('active')) return;
+      m.classList.remove('active');
+      document.getElementById('modalBody').innerHTML = '';
+      if (prevFocus && prevFocus.focus) prevFocus.focus();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    function openGame(id) {
+      prevFocus = document.activeElement;
+      const m = document.getElementById('gameModal');
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+      m.classList.add('active');
+
+      if (id === 'chess3d') {
+        title.textContent = `شطرنج سه‌بعدی (${selectedDiff})`;
+        renderChess3D(body);
+      } else if (id === 'poker3d') {
+        title.textContent = `پاسور سه‌بعدی (${selectedDiff})`;
+        renderPoker3D(body);
+      } else if (id === 'coloring') {
+        title.textContent = 'رنگ‌آمیزی بدون باگ';
+        renderColoring(body);
+      } else if (id === 'domino') {
+        title.textContent = 'دومینو واقعی (۰ تا ۶)';
+        renderDomino(body);
+      } else if (id === 'rank') {
+        title.textContent = 'رتبه‌بندی و رکوردها';
+        body.innerHTML = `<div class="status-box">امتیاز کل شما: <strong>${score}</strong> • سطح انتخابی: <strong>${selectedDiff}</strong></div>`;
+      } else {
+        title.textContent = `ماژول ${id} (${selectedDiff})`;
+        body.innerHTML = `
+          <div class="status-box">سطح سختی فعال: ${selectedDiff}</div>
+          <p style="font-size:0.85rem;line-height:1.7;color:#d6d4ec;margin-bottom:12px;">
+            این بخش در داشبورد اصلی قرار دارد و می‌توانید با زدن دکمه زیر امتیاز آزمایشی ثبت کنید.
+          </p>
+          <button type="button" class="btn-primary" onclick="addPts(10); closeModal();">ثبت +۱۰ امتیاز</button>
+        `;
+      }
+      document.getElementById('modalCloseBtn').focus();
+    }
+
+    function renderDomino(box) {
+      let chain = [[6, 6]];
+      let hand = [[6, 4], [4, 2], [2, 5], [5, 1], [1, 0], [0, 3]];
+      let msg = 'مهره‌ای که سرش با ۶ یا ۶ می‌خورد انتخاب کنید';
+
+      function draw() {
+        const left = chain[0][0];
+        const right = chain[chain.length - 1][1];
+        box.innerHTML = `
+          <div class="status-box">${msg} (چپ: ${left} | راست: ${right})</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;background:#10291e;padding:12px;border-radius:14px;margin-bottom:12px;">
+            ${chain.map(t => `<span style="background:#fffdf7;color:#111;padding:6px 10px;border-radius:8px;font-weight:800;">${t[0]}|${t[1]}</span>`).join('')}
+          </div>
+          <div id="dHand" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;"></div>
+        `;
+        const hEl = box.querySelector('#dHand');
+        hand.forEach((t, idx) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = `${t[0]} | ${t[1]}`;
+          b.style.cssText = 'background:#fffdf7;color:#111;border:none;border-radius:8px;padding:8px 12px;font-weight:800;cursor:pointer;';
+          b.onclick = () => {
+            if (t[1] === left) { chain.unshift([t[0], t[1]]); hand.splice(idx, 1); msg = 'مهره به چپ اضافه شد!'; }
+            else if (t[0] === left) { chain.unshift([t[1], t[0]]); hand.splice(idx, 1); msg = 'مهره به چپ اضافه شد!'; }
+            else if (t[0] === right) { chain.push([t[0], t[1]]); hand.splice(idx, 1); msg = 'مهره به راست اضافه شد!'; }
+            else if (t[1] === right) { chain.push([t[1], t[0]]); hand.splice(idx, 1); msg = 'مهره به راست اضافه شد!'; }
+            else { msg = 'این مهره با سرهای زنجیره نمی‌خورد!'; }
+            if (hand.length === 0) { addPts(20); msg = 'تبریک! برنده شدید (+۲۰ امتیاز)'; }
+            draw();
+          };
+          hEl.appendChild(b);
+        });
+      }
+      draw();
+    }
+
+    function renderChess3D(box) {
+      const G = { wK:'♔',wQ:'♕',wR:'♖',wB:'♗',wN:'♘',wP:'♙', bK:'♚',bQ:'♛',bR:'♜',bB:'♝',bN:'♞',bP:'♟' };
+      let board = [
+        ['bR','bN','bB','bQ','bK','bB','bN','bR'],
+        ['bP','bP','bP','bP','bP','bP','bP','bP'],
+        ['','','','','','','',''],
+        ['','','','','','','',''],
+        ['','','','','','','',''],
+        ['','','','','','','',''],
+        ['wP','wP','wP','wP','wP','wP','wP','wP'],
+        ['wR','wN','wB','wQ','wK','wB','wN','wR']
+      ];
+      let sel = null;
+      let turn = 'w';
+      let msg = 'نوبت سفید (شما)';
+
+      function movesFor(r, c) {
+        const p = board[r][c];
+        if (!p) return [];
+        const col = p[0], t = p[1], out = [];
+        if (t === 'P') {
+          const dir = col === 'w' ? -1 : 1;
+          if (board[r+dir] && !board[r+dir][c]) out.push([r+dir, c]);
+          for (const dc of [-1, 1]) {
+            if (board[r+dir] && board[r+dir][c+dc] && board[r+dir][c+dc][0] !== col && board[r+dir][c+dc]) out.push([r+dir, c+dc]);
+          }
+        } else {
+          for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) {
+            const nr = r+dr, nc = c+dc;
+            if ((dr||dc) && nr>=0 && nr<8 && nc>=0 && nc<8 && board[nr][nc][0] !== col) out.push([nr, nc]);
+          }
+        }
+        return out;
+      }
+
+      function aiMove() {
+        const list = [];
+        for (let r=0;r<8;r++) for (let c=0;c<8;c++) if (board[r][c][0]==='b') {
+          for (const [nr,nc] of movesFor(r,c)) list.push([r,c,nr,nc]);
+        }
+        if (list.length) {
+          const [fr,fc,tr,tc] = list[Math.floor(Math.random()*list.length)];
+          board[tr][tc] = board[fr][fc]; board[fr][fc] = '';
+        }
+        turn = 'w'; msg = 'نوبت سفید (شما)'; paint();
+      }
+
+      function paint() {
+        const ms = sel ? movesFor(sel[0], sel[1]) : [];
+        box.innerHTML = `<div class="status-box">${msg}</div><div class="chess-wrap"><div class="chess-3d" id="cGrid"></div></div>`;
+        const g = box.querySelector('#cGrid');
+        for (let r=0;r<8;r++) for (let c=0;c<8;c++) {
+          const sq = document.createElement('button');
+          sq.type = 'button';
+          sq.className = `sq ${(r+c)%2===0?'light':'dark'}` + (sel && sel[0]===r && sel[1]===c ? ' sel' : '') + (ms.some(m=>m[0]===r&&m[1]===c) ? ' move' : '');
+          sq.textContent = G[board[r][c]] || '';
+          sq.onclick = () => {
+            if (turn !== 'w') return;
+            if (sel && ms.some(m=>m[0]===r&&m[1]===c)) {
+              board[r][c] = board[sel[0]][sel[1]]; board[sel[0]][sel[1]] = '';
+              sel = null; turn = 'b'; msg = 'حرکت حریف...'; paint(); setTimeout(aiMove, 350);
+            } else if (board[r][c][0] === 'w') {
+              sel = [r, c]; paint();
+            }
+          };
+          g.appendChild(sq);
+        }
+      }
+      paint();
+    }
+
+    function renderPoker3D(box) {
+      const suits = [
+        { sym: '♠', col: 'black', name: 'پیک' },
+        { sym: '♥', col: 'red', name: 'دل' },
+        { sym: '♦', col: 'red', name: 'خشت' },
+        { sym: '♣', col: 'black', name: 'گشنیز' }
+      ];
+      const royals = [
+        { code: 'A', fa: 'تک‌خال آس' },
+        { code: 'K', fa: 'شاه' },
+        { code: 'Q', fa: 'بی‌بی' },
+        { code: 'J', fa: 'سرباز' }
+      ];
+      const cards = royals.map((r, i) => ({ ...r, ...suits[i % 4] }));
+      box.innerHTML = `
+        <div class="status-box">کارت‌های واقعی تک‌خال آس، شاه، بی‌بی و سرباز در میز سه‌بعدی</div>
+        <div class="table-3d">
+          <div class="card-row">
+            ${cards.map(c => `
+              <div class="pcard-3d ${c.col}">
+                <div style="font-size:0.75rem;font-weight:800;">${c.code} ${c.sym}</div>
+                <div style="text-align:center;font-size:1.5rem;">${c.sym}</div>
+                <div style="text-align:center;font-size:0.62rem;font-weight:800;">${c.fa}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderColoring(box) {
+      let color = '#ef4444';
+      let drawing = false;
+      box.innerHTML = `
+        <div class="status-box">رنگ را انتخاب کنید و بکشید</div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-bottom:10px;flex-wrap:wrap;" id="swatches"></div>
+        <canvas id="paintCanvas" width="440" height="280"></canvas>
+      `;
+      const sw = box.querySelector('#swatches');
+      ['#ef4444','#f59e0b','#10b981','#3b82f6','#ec4899','#111827'].forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.style.cssText = `width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:${c};cursor:pointer;`;
+        b.onclick = () => { color = c; };
+        sw.appendChild(b);
+      });
+      const canvas = box.querySelector('#paintCanvas');
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = '#111827'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(220, 140, 75, 0, Math.PI * 2); ctx.stroke();
+
+      const pt = e => {
+        const r = canvas.getBoundingClientRect();
+        return { x: (e.clientX - r.left) * (canvas.width / r.width), y: (e.clientY - r.top) * (canvas.height / r.height) };
+      };
+      canvas.onpointerdown = e => { e.preventDefault(); canvas.setPointerCapture(e.pointerId); drawing = true; const p = pt(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+      canvas.onpointermove = e => { if (!drawing) return; const p = pt(e); ctx.strokeStyle = color; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      canvas.onpointerup = canvas.onpointercancel = () => { drawing = false; };
+    }
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>
